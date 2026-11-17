@@ -424,6 +424,29 @@ def Union3():
 
 
 @tools.cached
+def Union3_1():
+    """Returns the likelihood from the Union 3.1 compilation.
+
+    Union3 distances re-analyzed with UNITY 1.8, including
+    self-consistent host galaxy properties. The data format is the same
+    as Union3: compressed spline-node distances.
+
+    See bibcode: 2026arXiv260119424R.
+    """
+    from astropy.io import fits  # pylint: disable=import-outside-toplevel
+
+    union3_file = tools.cached_download(
+        "https://github.com/rubind/union3_release/raw/refs/heads/main/"
+        "mu_mat_union3.1_UNITY1.8_template_cosmo=2_0_mu.fits"
+    )
+    union3_mat = fits.getdata(union3_file)
+    z = jnp.array(union3_mat[0, 1:])
+    mu = jnp.array(union3_mat[1:, 0])
+    inv_cov = jnp.array(union3_mat[1:, 1:])
+    return MuMeasurements(z, mu, weights=inv_cov)
+
+
+@tools.cached
 def JLA():
     """Returns the likelihood from the Joint Light-curve Analysis compilation.
 
