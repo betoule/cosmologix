@@ -1,5 +1,8 @@
 # Release history
 
+### v1.0.2 (unreleased)
+- Add Union3.1 (UNITY 1.8 reanalysis of Union3, arXiv:2601.19424) to the set of available likelihoods
+
 ### v1.0.0 (current)
 - Update DESI DR2 likelihood
 - Provide a mechanism to transform axes in the low-level API of display.plot_contours
