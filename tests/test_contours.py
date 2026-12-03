@@ -27,7 +27,8 @@ def compare_dicts(dict1, dict2):
 # parts of the codebase are useless
 def test_contours(tmp_path):
     fixed = {"Omega_k": 0.0, "m_nu": 0.06, "Neff": 3.046, "Tcmb": 2.7255, "wa": 0.0}
-    priors = [likelihoods.Planck2018(), likelihoods.JLA()]
+    # JLA data is on CDS which is down; use Union3 temporarily (see issue)
+    priors = [likelihoods.Planck2018(), likelihoods.Union3()]
     grid = contours.frequentist_contour_2d_sparse(
         priors, grid={"Omega_bc": [0.18, 0.48, 30], "w": [-0.6, -1.5, 30]}, fixed=fixed
     )
@@ -50,7 +51,8 @@ def test_contours(tmp_path):
 
 def test_profile(tmp_path):
     fixed = {"Omega_k": 0.0, "m_nu": 0.06, "Neff": 3.046, "Tcmb": 2.7255, "wa": 0.0}
-    priors = [likelihoods.Planck2018(), likelihoods.JLA()]
+    # JLA data is on CDS which is down; use Union3 temporarily (see issue)
+    priors = [likelihoods.Planck2018(), likelihoods.Union3()]
     grid = contours.frequentist_1d_profile(
         priors, grid={"Omega_bc": [0.18, 0.48, 30]}, fixed=fixed
     )
