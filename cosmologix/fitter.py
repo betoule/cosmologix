@@ -17,20 +17,29 @@ def flatten_vector(v):
     arrays) and concatenates all arrays into a single 1D array by raveling each
     component.
 
+    The returned array is cast to a strong ``float64`` dtype. This is required by
+    the Gauss-Newton optimisation: a weak-typed ``x0`` (the default when the input
+    values are plain Python floats) changes type after the first step
+    ``x = x - dx`` and forces JAX to recompile the jitted likelihood/Jacobian,
+    roughly doubling the compile cost. Making ``x0`` strongly typed from the start
+    means it is only compiled once. The optimisation results are unchanged.
+
     Args:
         v (dict): A dictionary where each value is a JAX array or a nested
             structure that can be flattened into an array.
 
     Returns:
-        jnp.ndarray: A 1D JAX array containing the flattened and concatenated
-            values from the input.
+        jnp.ndarray: A 1D ``float64`` JAX array containing the flattened and
+            concatenated values from the input.
 
     Examples:
         >>> v = {'a': jnp.array([1, 2]), 'b': jnp.array([[3, 4], [5, 6]])}
         >>> flatten_vector(v)
-        DeviceArray([1, 2, 3, 4, 5, 6], dtype=int32)
+        DeviceArray([1, 2, 3, 4, 5, 6], dtype=float64)
     """
-    return jnp.hstack([jnp.ravel(v[p]) for p in v])
+    return jnp.asarray(
+        jnp.hstack([jnp.ravel(v[p]) for p in v]), dtype=jnp.float64
+    )
 
 
 def unflatten_vector(p, v):
