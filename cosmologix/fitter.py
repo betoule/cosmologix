@@ -37,9 +37,7 @@ def flatten_vector(v):
         >>> flatten_vector(v)
         DeviceArray([1, 2, 3, 4, 5, 6], dtype=float64)
     """
-    return jnp.asarray(
-        jnp.hstack([jnp.ravel(v[p]) for p in v]), dtype=jnp.float64
-    )
+    return jnp.asarray(jnp.hstack([jnp.ravel(v[p]) for p in v]), dtype=jnp.float64)
 
 
 def unflatten_vector(p, v):
