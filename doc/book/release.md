@@ -1,9 +1,15 @@
 # Release history
 
-### v1.0.2 (unreleased)
+### v1.1.0 (unreleased)
 - Add Union3.1 (UNITY 1.8 reanalysis of Union3, arXiv:2601.19424) to the set of available likelihoods
+- Fix JAX recompiling the likelihood twice at the start of a fit: the flattened start point is now strongly typed, so the jitted likelihood/Jacobian is compiled only once. Fits are roughly 2x faster with unchanged results.
 
-### v1.0.0 (current)
+### v1.0.1
+- Bug fix release
+  - Fix CLI issues introduced by recent typer changes
+  - JOSS paper and reference updates
+
+### v1.0.0
 - Update DESI DR2 likelihood
 - Provide a mechanism to transform axes in the low-level API of display.plot_contours
 - Automatically compute derived parameters and uncertainties in the output of fitter.fit
