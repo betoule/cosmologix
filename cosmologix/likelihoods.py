@@ -439,7 +439,7 @@ def Union3_1():
         "https://github.com/rubind/union3_release/raw/refs/heads/main/"
         "mu_mat_union3.1_UNITY1.8_template_cosmo=2_0_mu.fits"
     )
-    union3_mat = fits.getdata(union3_file)
+    union3_mat = fits.getdata(union3_file).astype(np.dtype("=f8"))
     z = jnp.array(union3_mat[0, 1:])
     mu = jnp.array(union3_mat[1:, 0])
     inv_cov = jnp.array(union3_mat[1:, 1:])
