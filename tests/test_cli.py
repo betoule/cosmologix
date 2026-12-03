@@ -49,6 +49,7 @@ def test_main_cli(tmp_path, capsys):
 def test_get_priors():
     from cosmologix.parameters import get_priors, known_priors
 
-    plist = [p.lower() for p in known_priors()]
+    # temporarily exclude JLA: its data is on CDS which is down (see issue)
+    plist = [p.lower() for p in known_priors() if p.lower() != "jla"]
     priors = get_priors(plist, Omega_b_h2=1e-3, H0=(73, 1))
     assert len(priors) == len(plist) + 2

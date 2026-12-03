@@ -20,6 +20,7 @@ AVAILABLE_PRIORS = [
     "DES5yr",
     "Pantheonplus",
     "Union3",
+    "Union3_1",
     "JLA",
     "SH0ES",
     "BBNNeffSchoneberg2024",

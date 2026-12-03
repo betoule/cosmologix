@@ -62,9 +62,10 @@ def test_likelihoods(fix=["Omega_k"]):
         "desi": likelihoods.DESIDR1,
         "des": likelihoods.DES5yr,
         "union3": likelihoods.Union3,
+        "union3.1": likelihoods.Union3_1,
         "pantheon+": likelihoods.Pantheonplus,
         "planck": likelihoods.Planck2018,
-        "jla": likelihoods.JLA,
+        # "jla": likelihoods.JLA,  # temporarily disabled: JLA data is on CDS which is down (see issue)
         "BBN": likelihoods.BBNSchoneberg2024,
         "BBNNeff": likelihoods.BBNNeffSchoneberg2024,
         "SH0ES": likelihoods.SH0ES,
