@@ -406,6 +406,47 @@ def DES5yr():
 
 
 @tools.cached
+def Dovekie():
+    """Returns the likelihood from the DES-Dovekie reanalysis of DES-SN5YR.
+
+    The Dovekie analysis updates the legacy DES 5-year supernova release
+    (see `DES5yr`) with an improved photometric cross-calibration, a retrained
+    SALT3 light-curve model, white-dwarf based cross-calibration with low-z
+    surveys, and a corrected treatment of the host-galaxy mass step.
+
+    See bibcode: 2025arXiv2511.07517P.
+
+    Note:
+        As for other supernova priors, this introduces the "M" nuisance
+        parameter, which is shared with `DES5yr`, `Pantheonplus`, etc.
+        These samples must not be combined in a single fit.
+
+    The data release stores the covariance matrices as flattened upper
+    triangular *inverse* covariance matrices in a npz archive; we unpack the
+    STAT+SYS one here. The row order of the Hubble diagram CSV matches the
+    covariance matrix.
+    """
+    dovekie_data = tools.load_snana_csv_from_url(
+        "https://raw.githubusercontent.com/des-science/DES-SN5YR/"
+        "main/4_DISTANCES_COVMAT/DES-Dovekie_HD.csv"
+    )
+    covmat = tools.cached_download(
+        "https://github.com/des-science/DES-SN5YR/raw/"
+        "main/4_DISTANCES_COVMAT/STAT%2BSYS.npz"
+    )
+    with np.load(covmat) as covmat_data:
+        nside = int(np.ravel(covmat_data["nsn"])[0])
+        inv_cov = np.zeros((nside, nside), dtype=np.dtype("=f8"))
+        upper = np.triu_indices(nside)
+        inv_cov[upper] = np.ravel(covmat_data["cov"])
+        lower = np.tril_indices(nside, -1)
+        inv_cov[lower] = inv_cov.T[lower]
+    return MuMeasurements(
+        dovekie_data["zHD"], dovekie_data["MU"], weights=jnp.array(inv_cov)
+    )
+
+
+@tools.cached
 def Union3():
     """Returns the likelihood from the Union 3 compilation.
 

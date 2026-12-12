@@ -1,6 +1,9 @@
 # Release history
 
-### v1.1.0 (unreleased)
+### v1.2.0 (unreleased)
+- Add the DES-Dovekie reanalysis of the DES 5-year supernova sample (arXiv:2511.07517) to the set of available likelihoods
+
+### v1.1.0
 - Add Union3.1 (UNITY 1.8 reanalysis of Union3, arXiv:2601.19424) to the set of available likelihoods
 - Fix JAX recompiling the likelihood twice at the start of a fit: the flattened start point is now strongly typed, so the jitted likelihood/Jacobian is compiled only once. Fits are roughly 2x faster with unchanged results.
 

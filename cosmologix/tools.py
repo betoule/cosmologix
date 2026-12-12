@@ -319,6 +319,49 @@ def load_csv_from_url(url, delimiter=","):
     return np.rec.fromrecords(data, names=header)
 
 
+def load_snana_csv_from_url(url):
+    """Loads a SNANA-format CSV file from a URL into a dictionary of arrays.
+
+    SNANA CSV files (as used e.g. in the DES supernova data releases) consist
+    of comment lines starting with "#", a "VARNAMES:" line giving the column
+    names, and data lines prefixed by "SN:". Non-numeric columns (such as
+    supernova names) are skipped.
+
+    Args:
+        url (str): The URL of the CSV file to download.
+
+    Returns:
+        dict: Dictionary mapping column names to numpy arrays.
+    """
+    path = cached_download(url)
+    varnames = None
+    rows = []
+    with open(path, "r", encoding="utf-8") as fid:
+        for line in fid:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("VARNAMES:"):
+                varnames = line.split()[1:]
+                continue
+            if line.startswith("SN:"):
+                rows.append(line.split()[1:])
+    if varnames is None:
+        raise ValueError(f"No VARNAMES line found in {url}")
+    if len(varnames) != len(rows[0]):
+        raise ValueError(
+            f"Inconsistent column count in {url}: {len(varnames)} names "
+            f"vs {len(rows[0])} values in the first data row"
+        )
+    data = {}
+    for i, name in enumerate(varnames):
+        try:
+            data[name] = np.array([float(row[i]) for row in rows])
+        except ValueError:
+            continue  # skip non-numeric columns (e.g. SN names)
+    return data
+
+
 def conflevel_to_delta_chi2(level, dof=2, max_iter=1000, tol=1e-6):
     """Returns the Δχ² value corresponding to a given confidence level.
 

@@ -11,6 +11,7 @@ from cosmologix.cli import main
 def test_main_cli(tmp_path, capsys):
     best_fit_path = tmp_path / "bestfit.pkl"
     contour_path = tmp_path / "contour.pkl"
+    dovekie_fit_path = tmp_path / "dovekie_bestfit.pkl"
     plot_path = tmp_path / "plot.png"
 
     # Generate test mu.npy and cov.npy for load_mu
@@ -32,6 +33,7 @@ def test_main_cli(tmp_path, capsys):
         f"fit -p DES5yr -F H0 70. -F Omega_b_h2 0.02222 -o {best_fit_path.as_posix()}",
         f"fit --mu {mu_path.as_posix()} --mu-cov {cov_path.as_posix()} -F H0 70. -F Omega_b_h2 0.02222 -o {best_fit_path.as_posix()}",
         f"fit -p DES5yr -p PR4 -o {best_fit_path.as_posix()}",
+        f"fit -p Dovekie -A -o {dovekie_fit_path.as_posix()}",
         f"explore Omega_bc w -p Planck2018 -p DES5yr -o {contour_path.as_posix()}",
         f"explore Omega_bc w H0 -p Planck2018 -p DES5yr -o {contour_path.as_posix()}",
         f"contour {contour_path.as_posix()} -o {plot_path.as_posix()}",

@@ -18,6 +18,7 @@ AVAILABLE_PRIORS = [
     "DESIDR1",
     "DESIDR2",
     "DES5yr",
+    "Dovekie",
     "Pantheonplus",
     "Union3",
     "Union3_1",
