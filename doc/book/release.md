@@ -1,6 +1,6 @@
 # Release history
 
-### v1.2.0 (unreleased)
+### v1.2.0
 - Add the DES-Dovekie reanalysis of the DES 5-year supernova sample (arXiv:2511.07517) to the set of available likelihoods
 
 ### v1.1.0
