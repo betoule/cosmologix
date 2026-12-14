@@ -1,5 +1,8 @@
 # Release history
 
+### Unreleased
+- Add Union3_1_UNITY17, the single-population UNITY 1.7 reanalysis of Union 3.1 (arXiv:2601.19424), as an alternative to Union3_1 (UNITY 1.8, two populations). Both share the same spline-node redshift grid.
+
 ### v1.2.0
 - Add the DES-Dovekie reanalysis of the DES 5-year supernova sample (arXiv:2511.07517) to the set of available likelihoods
 

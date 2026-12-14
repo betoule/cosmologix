@@ -64,6 +64,7 @@ def test_likelihoods(fix=["Omega_k"]):
         "dovekie": likelihoods.Dovekie,
         "union3": likelihoods.Union3,
         "union3.1": likelihoods.Union3_1,
+        "union3.1_unity17": likelihoods.Union3_1_UNITY17,
         "pantheon+": likelihoods.Pantheonplus,
         "planck": likelihoods.Planck2018,
         # "jla": likelihoods.JLA,  # temporarily disabled: JLA data is on CDS which is down (see issue)
