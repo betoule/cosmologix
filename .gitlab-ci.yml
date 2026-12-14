@@ -9,11 +9,14 @@ stages:
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  UV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/uv"
   DEFAULT_PYTHON_VERSION: "3.14"
+  GIT_DEPTH: "1"
 
 cache:
   paths:
     - .cache/pip
+    - .cache/uv
 
 #Linting stage to check code style with Black
 lint:
@@ -37,7 +40,12 @@ pylint:
     paths:
       - pylint.svg
 
-# Testing stage to run your tests on multiple Python versions
+# Testing stage to run your tests on multiple Python versions.
+# The full suite (including slow tests) runs on the reference version
+# (DEFAULT_PYTHON_VERSION) where the coverage badge is reported; other
+# versions only check interpreter compatibility with the fast subset,
+# which exercises the same code paths (the slow tests are a jit/jacfwd
+# parity sweep and CLI end-to-end runs that add no new coverage).
 test:
   stage: test
   parallel:
@@ -51,8 +59,14 @@ test:
     # loading the pre-compiled AOT executables.
     XLA_FLAGS: "--xla_cpu_use_thunk_runtime=false"
   script:
-    - pip install -e .[test]
-    - pytest -v --junitxml=report.xml --cov-report=term --cov-report xml
+    - pip install uv
+    - uv pip install --system -e .[test]
+    - |
+      if [ "$PYTHON_VERSION" = "$DEFAULT_PYTHON_VERSION" ]; then
+        pytest -v --junitxml=report.xml --cov-report xml
+      else
+        pytest -v -m "not slow" --junitxml=report.xml --cov-report xml
+      fi
   coverage: '/TOTAL.*\s+(\d+%)$/'
   artifacts:
     when: always

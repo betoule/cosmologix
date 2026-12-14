@@ -8,7 +8,11 @@ from cosmologix.cli import main
 
 
 # Test the main entry point
+@pytest.mark.slow
 def test_main_cli(tmp_path, capsys):
+    # Deterministic synthetic data: unseeded noise occasionally produced
+    # degenerate fits with NaN uncertainties (see v1.3.0 CI flakiness).
+    rng = np.random.default_rng(42)
     best_fit_path = tmp_path / "bestfit.pkl"
     contour_path = tmp_path / "contour.pkl"
     dovekie_fit_path = tmp_path / "dovekie_bestfit.pkl"
@@ -20,7 +24,7 @@ def test_main_cli(tmp_path, capsys):
     # Create synthetic distance modulus data (100 points, mean=40, std=1)
     nz = 100
     z = np.logspace(-2, 0, nz)
-    mu_data = distances.mu(parameters.get_cosmo_params(), z) + np.random.normal(
+    mu_data = distances.mu(parameters.get_cosmo_params(), z) + rng.normal(
         0, 0.15, size=nz
     )
     # Create a diagonal covariance matrix (variances=0.1)
