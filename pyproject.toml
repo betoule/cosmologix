@@ -98,10 +98,9 @@ allow_redefinition = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "slow: mark a test as slow-running (skipped by default)",
+    "slow: mark a test as slow-running (only run on the reference Python version in CI)",
 ]
 addopts = [
-  '-m', "not slow",
   "--cov=cosmologix",
   "--cov-report=term-missing",
   "-p no:astropy",

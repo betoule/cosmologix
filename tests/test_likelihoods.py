@@ -2,6 +2,7 @@ import gc
 
 import jax
 import jax.numpy as jnp
+import pytest
 from numpy.testing import assert_allclose
 
 from cosmologix import likelihoods, tools
@@ -55,6 +56,7 @@ def get_like_func(likelihood, fix=["Omega_k"]):
     return x, l, R
 
 
+@pytest.mark.slow
 def test_likelihoods(fix=["Omega_k"]):
     tools.clear_cache(jit=True)
     priors = {
