@@ -1,6 +1,6 @@
 # Release history
 
-### Unreleased
+### v1.3.0
 - Add Union3_1_UNITY17, the single-population UNITY 1.7 reanalysis of Union 3.1 (arXiv:2601.19424), as an alternative to Union3_1 (UNITY 1.8, two populations). Both share the same spline-node redshift grid.
 
 ### v1.2.0
