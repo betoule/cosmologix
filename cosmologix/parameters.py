@@ -158,6 +158,7 @@ def known_priors():
         k
         for k in dir(cosmologix.likelihoods)
         if type(getattr(cosmologix.likelihoods, k)) is types.FunctionType
+        and k[0] != "_"
         and k[0].upper() == k[0]
     ]
     return known_priors

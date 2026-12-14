@@ -22,6 +22,7 @@ AVAILABLE_PRIORS = [
     "Pantheonplus",
     "Union3",
     "Union3_1",
+    "Union3_1_UNITY17",
     "JLA",
     "SH0ES",
     "BBNNeffSchoneberg2024",

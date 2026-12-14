@@ -468,17 +468,46 @@ def Union3():
 def Union3_1():
     """Returns the likelihood from the Union 3.1 compilation.
 
-    Union3 distances re-analyzed with UNITY 1.8, including
-    self-consistent host galaxy properties. The data format is the same
-    as Union3: compressed spline-node distances.
+    Union3 distances re-analyzed with UNITY 1.8 (the two-population
+    "banana split" model), including self-consistent host galaxy
+    properties. The data format is the same as Union3: compressed
+    spline-node distances.
+
+    For the single-population UNITY 1.7 analysis of the same
+    compilation, use Union3_1_UNITY17.
 
     See bibcode: 2026arXiv260119424R.
+    """
+    return _union3_1("UNITY1.8")
+
+
+@tools.cached
+def Union3_1_UNITY17():
+    """Returns the likelihood from the Union 3.1 compilation with UNITY 1.7.
+
+    Union3 distances re-analyzed with UNITY 1.7, the single-population
+    model, including self-consistent host galaxy properties. This is an
+    alternative to Union3_1 (UNITY 1.8, two populations) on the very
+    same spline-node redshift grid, so the two can be compared or used
+    as a systematics cross-check. The data format is the same as
+    Union3: compressed spline-node distances.
+
+    See bibcode: 2026arXiv260119424R.
+    """
+    return _union3_1("UNITY1.7")
+
+
+def _union3_1(unity_version):
+    """Shared loader for the Union 3.1 UNITY-reanalyzed distance matrices.
+
+    Args:
+        unity_version (str): "UNITY1.7" or "UNITY1.8".
     """
     from astropy.io import fits  # pylint: disable=import-outside-toplevel
 
     union3_file = tools.cached_download(
         "https://github.com/rubind/union3_release/raw/refs/heads/main/"
-        "mu_mat_union3.1_UNITY1.8_template_cosmo=2_0_mu.fits"
+        f"mu_mat_union3.1_{unity_version}_template_cosmo=2_0_mu.fits"
     )
     union3_mat = fits.getdata(union3_file).astype(np.dtype("=f8"))
     z = jnp.array(union3_mat[0, 1:])
